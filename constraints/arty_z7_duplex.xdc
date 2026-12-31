@@ -1,0 +1,28 @@
+# Arty Z7-10 Rev B. Physical Pmod pin numbers, NOT vector indices.
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33} [get_ports osc_pin]
+create_clock -name local_osc -period 8.000 [get_ports osc_pin]
+set_property -dict {PACKAGE_PIN D19 IOSTANDARD LVCMOS33} [get_ports {btn[0]}]
+set_property -dict {PACKAGE_PIN D20 IOSTANDARD LVCMOS33} [get_ports {btn[1]}]
+set_property -dict {PACKAGE_PIN L20 IOSTANDARD LVCMOS33} [get_ports {btn[2]}]
+set_property -dict {PACKAGE_PIN L19 IOSTANDARD LVCMOS33} [get_ports {btn[3]}]
+set_property -dict {PACKAGE_PIN R14 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
+set_property -dict {PACKAGE_PIN P14 IOSTANDARD LVCMOS33} [get_ports {led[1]}]
+set_property -dict {PACKAGE_PIN N16 IOSTANDARD LVCMOS33} [get_ports {led[2]}]
+set_property -dict {PACKAGE_PIN M14 IOSTANDARD LVCMOS33} [get_ports {led[3]}]
+# JA physical pins 1,2,3,4: shared data; JA8: shared VALID.
+set_property -dict {PACKAGE_PIN Y18 IOSTANDARD LVCMOS33} [get_ports {data[0]}]
+set_property -dict {PACKAGE_PIN Y19 IOSTANDARD LVCMOS33} [get_ports {data[1]}]
+set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports {data[2]}]
+set_property -dict {PACKAGE_PIN Y17 IOSTANDARD LVCMOS33} [get_ports {data[3]}]
+set_property -dict {PACKAGE_PIN U19 IOSTANDARD LVCMOS33} [get_ports valid]
+# JA7 MRCC receives S7 clock; JA9 sends Z7 clock.
+set_property -dict {PACKAGE_PIN U18 IOSTANDARD LVCMOS33} [get_ports peer_clock]
+set_property -dict {PACKAGE_PIN W18 IOSTANDARD LVCMOS33} [get_ports own_clock]
+# JA10 sends grant; JB1 receives request from S7 JA1.
+set_property -dict {PACKAGE_PIN W19 IOSTANDARD LVCMOS33} [get_ports local_signal]
+set_property -dict {PACKAGE_PIN W14 IOSTANDARD LVCMOS33} [get_ports peer_signal]
+set_property SLEW SLOW [get_ports {data[*] valid own_clock local_signal}]
+set_property DRIVE 8 [get_ports {data[*] valid own_clock local_signal}]
+set_property PULLTYPE PULLDOWN [get_ports {valid peer_signal}]
+set_property PULLTYPE PULLUP [get_ports peer_clock]
+create_clock -name peer_rx_clk -period 100.000 [get_ports peer_clock]

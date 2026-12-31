@@ -1,0 +1,10 @@
+projects/
+output/
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+*.vcd
+xsim.dir/

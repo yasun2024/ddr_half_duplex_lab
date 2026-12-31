@@ -1,0 +1,28 @@
+# Arty S7-25 Rev E. On this board physical JB7=P14, JB8=P15,
+# JB9=N15 (MRCC), JB10=P16. See Digilent Ref Manual table 8.1.
+set_property -dict {PACKAGE_PIN F14 IOSTANDARD LVCMOS33} [get_ports osc_pin]
+create_clock -name local_osc -period 83.333 [get_ports osc_pin]
+set_property -dict {PACKAGE_PIN G15 IOSTANDARD LVCMOS33} [get_ports {btn[0]}]
+set_property -dict {PACKAGE_PIN K16 IOSTANDARD LVCMOS33} [get_ports {btn[1]}]
+set_property -dict {PACKAGE_PIN J16 IOSTANDARD LVCMOS33} [get_ports {btn[2]}]
+set_property -dict {PACKAGE_PIN H13 IOSTANDARD LVCMOS33} [get_ports {btn[3]}]
+set_property -dict {PACKAGE_PIN E18 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
+set_property -dict {PACKAGE_PIN F13 IOSTANDARD LVCMOS33} [get_ports {led[1]}]
+set_property -dict {PACKAGE_PIN E13 IOSTANDARD LVCMOS33} [get_ports {led[2]}]
+set_property -dict {PACKAGE_PIN H15 IOSTANDARD LVCMOS33} [get_ports {led[3]}]
+set_property -dict {PACKAGE_PIN P17 IOSTANDARD LVCMOS33} [get_ports {data[0]}]
+set_property -dict {PACKAGE_PIN P18 IOSTANDARD LVCMOS33} [get_ports {data[1]}]
+set_property -dict {PACKAGE_PIN R18 IOSTANDARD LVCMOS33} [get_ports {data[2]}]
+set_property -dict {PACKAGE_PIN T18 IOSTANDARD LVCMOS33} [get_ports {data[3]}]
+set_property -dict {PACKAGE_PIN P15 IOSTANDARD LVCMOS33} [get_ports valid]
+# JB7 sends S7 clock; JB9 (N15 MRCC) receives Z7 clock.
+set_property -dict {PACKAGE_PIN N15 IOSTANDARD LVCMOS33} [get_ports peer_clock]
+set_property -dict {PACKAGE_PIN P14 IOSTANDARD LVCMOS33} [get_ports own_clock]
+# JB10 receives grant; JA1 sends request.
+set_property -dict {PACKAGE_PIN L17 IOSTANDARD LVCMOS33} [get_ports local_signal]
+set_property -dict {PACKAGE_PIN P16 IOSTANDARD LVCMOS33} [get_ports peer_signal]
+set_property SLEW SLOW [get_ports {data[*] valid own_clock local_signal}]
+set_property DRIVE 8 [get_ports {data[*] valid own_clock local_signal}]
+set_property PULLTYPE PULLDOWN [get_ports {valid peer_signal}]
+set_property PULLTYPE PULLUP [get_ports peer_clock]
+create_clock -name peer_rx_clk -period 100.000 [get_ports peer_clock]
